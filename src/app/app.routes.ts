@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { HomePage } from './galery/pages/home-page/home-page';
+import { HomePage } from '@gallery/pages/home-page/home-page';
 
 export const routes: Routes = [
   {
