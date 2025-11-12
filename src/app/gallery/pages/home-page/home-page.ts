@@ -48,8 +48,8 @@ export class HomePage {
         }
         this.hasNext.set(hasNext);
       },
-      error: (err) => {
-        console.error('Error loading next page:', err);
+      error: (error) => {
+        console.error(error);
         // luego podríamos mostrar un mensaje de error en la UI
       },
     });
