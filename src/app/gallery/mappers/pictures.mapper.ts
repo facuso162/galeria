@@ -1,5 +1,8 @@
 import { Picture } from '@gallery/interfaces/picture.interface';
+import {
   Result,
+  PostPictureAPIResponseData,
+} from '@gallery/interfaces/picturesApiResponse.interface';
 
 const API_BASE_URL = 'http://localhost:3000';
 
@@ -20,5 +23,17 @@ export class PicturesMapper {
   ): Picture[] {
     return results.map(this.GetPicturesApiResponseResultToPicture);
   }
+
+  static PostPictureApiResponseToPicture(
+    data: PostPictureAPIResponseData
+  ): Picture {
+    const picture: Picture = {
+      id: data.id,
+      url: data.url,
+      title: data.title,
+      description: data.description,
+      creationDate: data.creationDate,
+    };
+    return picture;
   }
 }
