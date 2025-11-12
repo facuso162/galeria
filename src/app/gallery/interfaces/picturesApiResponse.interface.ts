@@ -1,10 +1,14 @@
-export interface PicturesAPIResponse {
+export interface GetPicturesAPIResponse {
+  success: boolean;
+  data?: GetPicturesAPIResponseData;
+  error?: string;
+}
   success: boolean;
   data?: Data;
   error?: string;
 }
 
-export interface Data {
+export interface GetPicturesAPIResponseData {
   page: number;
   limit: number;
   total: number;

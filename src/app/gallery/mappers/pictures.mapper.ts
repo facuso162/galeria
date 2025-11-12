@@ -1,10 +1,10 @@
 import { Picture } from '@gallery/interfaces/picture.interface';
-import { Result } from '@gallery/interfaces/picturesApiResponse.interface';
+  Result,
 
 const API_BASE_URL = 'http://localhost:3000';
 
 export class PicturesMapper {
-  static PicturesApiResponseResultToPicture(result: Result): Picture {
+  static GetPicturesApiResponseResultToPicture(result: Result): Picture {
     const picture: Picture = {
       id: result.id,
       url: `${API_BASE_URL}${result.url}`,
@@ -15,7 +15,10 @@ export class PicturesMapper {
     return picture;
   }
 
-  static PicturesApiResponseResultToPictureArray(results: Result[]): Picture[] {
-    return results.map(this.PicturesApiResponseResultToPicture);
+  static GetPicturesApiResponseResultToPictureArray(
+    results: Result[]
+  ): Picture[] {
+    return results.map(this.GetPicturesApiResponseResultToPicture);
+  }
   }
 }
