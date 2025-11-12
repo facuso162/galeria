@@ -1,0 +1,79 @@
+<main class="max-w-xl mx-auto pt-20 text-center flex flex-col gap-8">
+  <h1 class="font-alice text-3xl">Subir nueva obra</h1>
+
+  <form
+    class="flex flex-col gap-6 text-left pb-4"
+    enctype="multipart/form-data"
+    [formGroup]="newPictureForm"
+    (ngSubmit)="onSubmit()"
+  >
+    <!-- Imagen -->
+    <div class="flex flex-col gap-2">
+      <label for="image" class="font-semibold">Imagen</label>
+      <input
+        id="image"
+        type="file"
+        accept="image/*"
+        class="block w-full text-sm text-gray-300 border border-gray-600 rounded-lg cursor-pointer bg-gray-800 focus:outline-none"
+        (change)="onFileChange($event)"
+      />
+      @if (isInvalidField('image')) {
+      <span class="text-sm text-red-500">La imagen es obligatoria</span>
+      }
+      <!--  -->
+      @if (previewUrl(); as url) {
+      <img
+        [src]="url"
+        alt="Vista previa"
+        class="mt-4 rounded-lg shadow-md max-h-64 object-contain mx-auto"
+      />
+      } @else {
+      <div
+        class="mt-4 h-64 flex items-center justify-center rounded-lg border border-dashed border-gray-600 text-gray-400 italic"
+      >
+        Ninguna imagen seleccionada
+      </div>
+      }
+    </div>
+
+    <!-- Título -->
+    <div class="flex flex-col gap-2">
+      <label for="title" class="font-semibold">Título</label>
+      <input
+        id="title"
+        type="text"
+        class="p-2 rounded-md border border-gray-600 bg-gray-800 text-gray-100 focus:ring-2 focus:ring-amber-500"
+        name="title"
+        required
+        formControlName="title"
+      />
+      @if (isInvalidField('title')) {
+      <span class="text-sm text-red-500">El titulo es obligatorio</span>
+      }
+    </div>
+
+    <!-- Descripción -->
+    <div class="flex flex-col gap-2">
+      <label for="description" class="font-semibold">Descripción</label>
+      <textarea
+        id="description"
+        rows="4"
+        class="p-2 rounded-md border border-gray-600 bg-gray-800 text-gray-100 focus:ring-2 focus:ring-amber-500"
+        name="description"
+        required
+        formControlName="description"
+      ></textarea>
+      @if (isInvalidField('description')) {
+      <span class="text-sm text-red-500">La descripcion es obligatoria</span>
+      }
+    </div>
+
+    <!-- Botón -->
+    <button
+      type="submit"
+      class="bg-emerald-500 hover:bg-emerald-600 text-black font-semibold py-2 px-4 rounded-md transition-colors"
+    >
+      Subir imagen
+    </button>
+  </form>
+</main>
